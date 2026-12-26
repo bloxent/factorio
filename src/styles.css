@@ -13,7 +13,7 @@
     --factx-bad: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
 }
 .factx-page :is(button, h2, h3, h4),
-[role='dialog']:has(.factx-ask) :is(button, h2, h3, h4) {
+[role='dialog'][data-factorio] :is(button, h2, h3, h4) {
     letter-spacing: normal;
     text-transform: none;
 }
@@ -21,7 +21,7 @@
     background: none;
 }
 .factx-page .factx-text,
-[role='dialog']:has(.factx-ask) .factx-text {
+[role='dialog'][data-factorio] .factx-text {
     border-color: var(--border);
     background: none;
     color: var(--foreground);

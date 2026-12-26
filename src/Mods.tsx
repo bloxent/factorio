@@ -6,6 +6,7 @@ import { Num } from './Num';
 import { bytes } from './size';
 import { Ask, Dot, Line, Name, Pending, Quiet, Row, Small } from './ui';
 import { day, exactly, listed, useWords } from './words';
+import { mark } from './mark';
 
 /** What the game brings itself. The names are the ones it uses. */
 const OWN: Record<string, string> = { 'space-age': 'Space Age', quality: 'Quality', 'elevated-rails': 'Elevated Rails', recycler: 'Recycler' };
@@ -275,7 +276,7 @@ function Account({ data }: { data: Data }) {
                     </Row>
                 </ul>
             ) : (
-                <form className='factx-ask' onSubmit={(event) => { event.preventDefault(); keep.mutate(); }}>
+                <form ref={mark} className='factx-ask' onSubmit={(event) => { event.preventDefault(); keep.mutate(); }}>
                     <Line id='factx-user' label={t('mods.user')}><Input id='factx-user' dir='ltr' autoComplete='off' maxLength={60} value={name} onChange={(event) => setName(event.target.value)} /></Line>
                     <Line id='factx-token' label={t('mods.token')} help={t('mods.token_about')}><Input id='factx-token' type='password' dir='ltr' autoComplete='new-password' maxLength={100} value={token} onChange={(event) => setToken(event.target.value)} /></Line>
                     <div className='factx-row'><Button type='submit' disabled={!name.trim() || !token.trim()} isLoading={keep.isPending}>{t('save')}</Button></div>

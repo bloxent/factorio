@@ -43,7 +43,8 @@ final class FactorioProvider extends ExtensionProvider
         Along::with($this->id(), fn (User $user, Server $server): array => ['fits' => $user->can('ext.factorio.view', $server) && Place::fits($server)]);
         $this->wrapAction(SendsServerPower::class, fn (object $inner): object => new HoldsPower($inner));
         $this->registerSchedule(function (Schedule $schedule): void {
-            $schedule->call(Watch::tick(...))->everyMinute()->name('factorio:watch')->withoutOverlapping(5);
+            // Only when something is planned or waits: a panel that does not use it runs nothing.
+            $schedule->call(Watch::tick(...))->everyMinute()->name('factorio:watch')->withoutOverlapping(5)->when(Watch::waits(...));
         });
         Planned::show(static function (object $entries): void {
             $rows = Plan::query()->whereBetween('at', [$entries->from(), $entries->to() - 1])->when($entries->servers() !== null, fn ($query) => $query->whereIn('server_id', $entries->servers()))->limit(5000)->get();
