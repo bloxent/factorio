@@ -2,7 +2,7 @@
 
 Everything a Factorio server needs, on one page: settings as a form, new maps with a real preview, saves with a way back, players, mods, versions and planned restarts.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![The overview of a Factorio server: players, save in use, age of the map and what needs attention](art/page.webp)
 
@@ -99,15 +99,15 @@ Once or on chosen days, with warnings in the game.
 
 You need Pterodactyl v2.
 
-**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/byteprinthq/factorio/releases/latest). In the admin area open **Extensions**, press **Install**,
+**In the panel.** Download the `.pteroext` file of the [newest release](https://github.com/bloxent/factorio/releases/latest). In the admin area open **Extensions**, press **Install**,
 choose the file and tick **Enable after install**. For an update do the same with the newer file; the panel asks before it replaces the old one.
 
-**With one press.** Our free page [Byteprint](https://github.com/byteprinthq/byteprint#install) in the admin area lists all our extensions, installs and updates them, and goes back when
+**With one press.** Our page [Bloxent](https://github.com/bloxent/bloxent#install) in the admin area lists all our extensions, installs and updates them, and goes back when
 you do not like a version. You bring it into the panel once.
 
-**With one line.** [byp](https://github.com/byteprinthq/byteprint) is our free tool for the machine the panel runs on. It installs, updates and takes back:
+**With one line.** [blx](https://github.com/bloxent/bloxent) is our tool for the machine the panel runs on. It installs, updates and takes back:
 
-    byp install https://github.com/byteprinthq/factorio
+    blx install https://github.com/bloxent/factorio
 
 The queue worker and the scheduler of the panel have to run, as the panel itself needs them.
 
@@ -171,9 +171,9 @@ What was seen on real servers, with the versions it was tried with: [docs/facts.
 
 ## Remove it
 
-    byp remove factorio
+    blx remove factorio
 
-`byp off factorio` only pauses it: the page and its addresses are gone, planned restarts do not run, everything is kept until `byp on factorio`.
+`blx off factorio` only pauses it: the page and its addresses are gone, planned restarts do not run, everything is kept until `blx on factorio`.
 
 Removing also clears its three tables in the panel's database: what is planned, the list of past changes, and the accounts for the mod portal. If you switched it off first, they stay
 for the next time you install it. Saves, mods and what was set in the game are not touched.
@@ -190,13 +190,13 @@ for the next time you install it. Saves, mods and what was set in the game are n
 
 ## Build it yourself
 
-    byp dev
+    blx dev
 
 Tests: `tests/run.sh <panel>` runs `units.php` for reading and writing and `panel.php` for every route on a real panel and node with a pretended program of the game.
 
 ## Made by Zrzur
 
-This is part of [Byteprint](https://github.com/byteprinthq), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
+This is part of [Bloxent](https://github.com/bloxent), a volunteer project by [Zrzur](https://zrzur.com), the open-source group chat for friends and communities.
 Questions and wishes: the issues here, or the [Zrzur server](https://zrzur.cc/zrzur).
 
 Factorio is a trademark of Wube Software, used here only to say what this is for.
@@ -212,3 +212,5 @@ Factorio is a trademark of Wube Software, used here only to say what this is for
 - Parts that came from others keep their own licence. They are named in the file.
 
 The source is open to read; it is not "open source" in the sense of the Open Source Initiative, because of the third point.
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.
