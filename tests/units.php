@@ -176,5 +176,9 @@ foreach (array_slice($argv, 1) as $game) {
     $is("$game: nothing in them that was not understood", [], $nothing);
     $is("$game: resources", true, count(array_intersect(['iron-ore', 'coal', 'trees'], array_column(Lua::extended((string) file_get_contents("$game/data/base/prototypes/autoplace-controls.lua")), 'name'))) === 3);
 }
+// The queue of a panel may take 128 MB, and with many extensions it holds 80 before it begins.
+exec(PHP_BINARY.' -d memory_limit=128M '.__DIR__.'/memory.php '.escapeshellarg(dirname((string) (new ReflectionClass(\Factorio\Entries::class))->getFileName())).' 2>&1', $memory, $ended);
+$is('a large zip in a queue that is nearly full: '.implode(' ', $memory), 0, $ended);
+
 echo $wrong === 0 ? "$asked asked, 0 wrong\n" : "$asked asked, $wrong WRONG\n";
 exit($wrong === 0 ? 0 : 1);
